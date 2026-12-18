@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberhand — Lantern Duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="table" aria-label="Emberhand lantern duel table">
+  <header id="topbar">
+    <div class="fighter foe">
+      <div class="avatar vesper" aria-hidden="true">♛</div>
+      <div>
+        <div class="fname">Vesper, Lantern-Keeper <span id="diffTag" class="tag">Duelist</span></div>
+        <div class="lifebar"><div id="foeLifeFill" class="fill foe-fill"></div><span id="foeLife">♥ 20</span></div>
+      </div>
+      <div class="pile" title="Vesper's deck">▤ Deck <b id="foeDeck">19</b></div>
+    </div>
+
+    <div id="roundBox">
+      <div id="roundLabel">ROUND 1 / 7</div>
+      <div id="scoreLabel">Lanterns ★ 0 — 0 ★</div>
+      <div id="banner">Your move</div>
+    </div>
+
+    <div class="fighter me">
+      <div class="pile" title="Your deck">▤ Deck <b id="myDeck">19</b></div>
+      <div>
+        <div class="fname">You, the Emberhand</div>
+        <div class="lifebar"><div id="myLifeFill" class="fill me-fill"></div><span id="myLife">♥ 20</span></div>
+      </div>
+      <div class="avatar you" aria-hidden="true">▲</div>
+    </div>
+  </header>
+
+  <section id="foeHandRow" aria-label="Opponent hand">
+    <span class="rowlabel">Vesper's hand</span>
+    <div id="foeHand"></div>
+    <span id="tell"></span>
+  </section>
+
+  <section id="lanes" aria-label="Three duel lanes"></section>
+
+  <section id="handRow" aria-label="Your hand">
+    <div id="controls">
+      <div id="energy" title="Energy this round">⚡ <b id="energyNow">3</b>/<span id="energyMax">3</span></div>
+      <button id="swapBtn" type="button">↻ Swap hand (once)</button>
+      <button id="endBtn" type="button">End turn ↵</button>
+      <div id="hint">Click a card, then a lane — or keys 1–7 then Q W E</div>
+      <div id="comboLabel"></div>
+    </div>
+    <div id="myHand"></div>
+  </section>
+
+  <footer id="footbar">
+    <span>▲ Ember beats ✦ Thorn · ✦ Thorn beats ● Tide · ● Tide beats ▲ Ember (+2) · home lane +1</span>
+    <span class="keys">1–7 select · Q/W/E place · Enter end turn · P pause · M mute · H help</span>
+    <button id="muteBtn" type="button">♪ Sound</button>
+    <button id="pauseBtn" type="button">❚❚ Pause</button>
+  </footer>
+</main>
+
+<div id="overlay">
+  <div id="panel"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
